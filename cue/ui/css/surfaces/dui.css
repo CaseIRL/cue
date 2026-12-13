@@ -1,0 +1,72 @@
+html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; }
+
+#dui { display: grid; place-items: center; height: 100%; }
+
+.card {
+    min-width: 24vh;
+    max-width: 34vh;
+    padding: 0.6vh 0;
+    border-radius: 1vh;
+    background: rgba(18, 18, 18, 0.88);
+    color: #fff;
+    font-family: var(--textui-font, "Segoe UI", sans-serif);
+    font-size: 1.35vh;
+    text-transform: uppercase;
+}
+
+.head, .bars, .values, .keys { padding: 0.9vh 1.4vh; }
+.card > * + * { border-top: 1px solid rgba(255, 255, 255, 0.08); }
+
+.head { display: flex; align-items: center; gap: 1vh; font-size: 1.6vh; font-weight: 700; letter-spacing: 0.06em; }
+.head i { color: var(--accent); }
+.head img { width: 3vh; height: 3vh; object-fit: contain; }
+
+.bars, .keys { display: grid; grid-template-columns: 1fr 1fr; gap: 1vh 1.4vh; }
+.bar:last-child:nth-child(odd), .key:last-child:nth-child(odd) { grid-column: span 2; }
+
+.bar_top { display: flex; justify-content: space-between; margin-bottom: 0.5vh; color: #ccc; }
+.track { height: 0.6vh; border-radius: 1vh; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
+.fill { height: 100%; background: var(--accent); transition: width 0.3s ease; }
+
+.value b { color: #aaa; }
+
+.key { display: flex; align-items: center; gap: 0.8vh; white-space: nowrap; }
+.key kbd {
+    min-width: 2.4vh;
+    padding: 0 0.5vh 0.2vh;
+    line-height: 2.2vh;
+    text-align: center;
+    border-radius: 0.5vh;
+    background: #f4f2ee;
+    color: #111;
+    font: 700 1.3vh/2.2vh var(--textui-font, "Segoe UI", sans-serif);
+}
+
+.keywrap { position: relative; display: inline-flex; }
+
+.ring {
+    position: absolute;
+    top: -0.45vh;
+    left: -0.45vh;
+    width: calc(100% + 0.9vh);
+    height: calc(100% + 0.9vh);
+    overflow: visible;
+    fill: none;
+}
+
+.ring rect {
+    x: 0;
+    y: 0;
+    width: 100%;
+    height: 100%;
+    rx: 0.8vh;
+    stroke: var(--textui-ring, var(--accent));
+    stroke-width: 0.3vh;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    opacity: 0;
+}
+
+.is_holding .ring rect { opacity: 1; animation: dui_hold var(--hold) linear forwards; }
+
+@keyframes dui_hold { to { stroke-dashoffset: 0; } }

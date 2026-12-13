@@ -1,0 +1,57 @@
+.progress {
+    position: absolute;
+    left: 50%;
+    bottom: var(--progress-bottom, 12vh);
+    width: var(--progress-width, min(360px, 40vw));
+    transform: translateX(-50%);
+    color: #fff;
+    font-family: var(--textui-font);
+    font-size: var(--textui-size);
+    font-weight: 600;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+    transition: opacity 0.25s 0.25s;
+}
+
+.progress_top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 8px;
+}
+
+.progress_cancel {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75em;
+}
+
+.progress_track {
+    height: var(--progress-height, 6px);
+    border-radius: 99px;
+    background: rgba(0, 0, 0, 0.6);
+    overflow: hidden;
+}
+
+.progress_fill {
+    height: 100%;
+    background: var(--progress-fill, var(--accent));
+    transform-origin: left;
+    animation: progress_fill linear forwards;
+}
+
+.progress.is_done,
+.progress.is_cancelled {
+    opacity: 0;
+}
+
+.is_cancelled .progress_fill {
+    background: #ff6259;
+    animation-play-state: paused;
+}
+
+@keyframes progress_fill {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}

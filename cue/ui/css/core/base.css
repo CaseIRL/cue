@@ -1,0 +1,65 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    height: 100%;
+    background: transparent;
+}
+
+/* browser testing only */
+body.dev {
+    background: grey;
+}
+
+#ui_container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}
+
+#ui_focus,
+#ui_main {
+    position: absolute;
+    inset: 0;
+}
+
+#ui_focus {
+    z-index: 2;
+}
+
+#ui_main {
+    z-index: 1;
+}
+
+/* caret */
+input,
+textarea {
+    caret-color: var(--caret-color);
+}
+
+/* scrollbars */
+::-webkit-scrollbar {
+    width: var(--scrollbar-size);
+    height: var(--scrollbar-size);
+}
+
+::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+    border-radius: var(--scrollbar-radius);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: var(--scrollbar-radius);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
+}
+
+::-webkit-scrollbar-corner {
+    background: transparent;
+}

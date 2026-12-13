@@ -1,0 +1,40 @@
+/*
+    Every value you can restyle. --accent is the main colour.
+    --{part}-{name} matches style = { part = { name = value } } in Lua.
+*/
+
+:root {
+    --accent: #4dcbc2;
+
+    /* caret and scrollbars */
+    --caret-color: var(--accent);
+    --scrollbar-size: 6px;
+    --scrollbar-radius: 3px;
+    --scrollbar-track: transparent;
+    --scrollbar-thumb: rgba(255, 255, 255, 0.2);
+    --scrollbar-thumb-hover: rgba(255, 255, 255, 0.35);
+
+    /* radial */
+    --radial-size: min(78vmin, 720px);
+    --radial-inner: 0.5;
+    --radial-gap: 4;
+    --radial-backdrop: rgba(0, 0, 0, 0.35);
+    --radial-segment: rgba(32, 30, 27, 0.82);
+    /* --radial-segment-hover: #cd412b;    defaults to --accent */
+    --radial-text: #e8e2d9;
+    --radial-text-hover: #10100e;
+    --radial-muted: #a59e93;
+    --radial-icon-size: clamp(20px, 4.2vmin, 40px);
+    --radial-label-size: clamp(11px, 1.6vmin, 15px);
+    --radial-font: "Roboto Condensed", "Arial Narrow", sans-serif;
+
+    /* textui */
+    --textui-right: 3vw;
+    --textui-bottom: 5vh;
+    --textui-gap: 10px;
+    --textui-size: clamp(14px, 1.9vmin, 22px);
+    --textui-text: #fff;
+    --textui-key: #f4f2ee;
+    --textui-key-text: #111;
+    --textui-font: "Roboto", "Segoe UI", sans-serif;
+}

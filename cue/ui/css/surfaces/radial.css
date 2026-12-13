@@ -1,0 +1,101 @@
+.radial {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    pointer-events: auto;
+    user-select: none;
+    background: var(--radial-backdrop);
+    color: var(--radial-text);
+    font-family: var(--radial-font);
+}
+
+.radial_ring {
+    position: relative;
+    width: var(--radial-size);
+    aspect-ratio: 1;
+}
+
+.radial_ring svg,
+.radial_items {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.radial_segment {
+    fill: var(--radial-segment);
+}
+
+/* fallback to --accent here so a per-menu accent works */
+.radial_segment.is_hover {
+    fill: var(--radial-segment-hover, var(--accent));
+}
+
+.radial_segment.is_disabled.is_hover {
+    fill: var(--radial-segment);
+}
+
+.radial_item {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+    font-size: var(--radial-label-size);
+    font-weight: 700;
+}
+
+.radial_item.is_hover {
+    color: var(--radial-text-hover);
+}
+
+.radial_item.is_disabled {
+    opacity: 0.35;
+}
+
+.radial_icon {
+    font-size: var(--radial-icon-size);
+    line-height: 1;
+}
+
+.radial_icon img,
+.radial_icon svg {
+    width: var(--radial-icon-size);
+    height: var(--radial-icon-size);
+}
+
+.radial_hub {
+    position: absolute;
+    inset: 29%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-align: center;
+}
+
+.radial_hub_icon {
+    font-size: calc(var(--radial-icon-size) * 1.8);
+}
+
+.radial_hub_icon img,
+.radial_hub_icon svg {
+    width: 1em;
+    height: 1em;
+}
+
+.radial_title {
+    font-size: calc(var(--radial-label-size) * 1.6);
+    font-weight: 700;
+}
+
+.radial_text,
+.radial_hint {
+    font-size: var(--radial-label-size);
+    color: var(--radial-muted);
+}

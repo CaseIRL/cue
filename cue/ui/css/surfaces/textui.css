@@ -1,0 +1,104 @@
+.textui {
+    position: absolute;
+    right: var(--textui-right);
+    bottom: var(--textui-bottom);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--textui-gap);
+    font-family: var(--textui-font);
+}
+
+.textui_group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--textui-gap);
+    animation: textui_in 0.18s ease-out;
+}
+
+.textui.is_middle {
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+}
+
+.textui_row {
+    display: flex;
+    align-items: center;
+    gap: 0.75em;
+    color: var(--textui-text);
+    font-size: var(--textui-size);
+    font-weight: 600;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.textui_row.is_disabled {
+    opacity: 0.45;
+}
+
+.textui_key {
+    display: grid;
+    place-items: center;
+    min-width: 1.75em;
+    height: 1.75em;
+    padding: 0 0.45em 0.12em;
+    border-radius: 0.35em;
+    background: var(--textui-key);
+    color: var(--textui-key-text);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+    font: 700 0.95em var(--textui-font);
+    text-shadow: none;
+}
+
+.textui_keywrap {
+    position: relative;
+    display: inline-flex;
+}
+
+.textui_ring {
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    width: calc(100% + 10px);
+    height: calc(100% + 10px);
+    overflow: visible;
+}
+
+.textui_ring rect {
+    x: 1.5px;
+    y: 1.5px;
+    width: calc(100% - 3px);
+    height: calc(100% - 3px);
+    rx: 0.55em;
+    fill: none;
+    stroke: var(--textui-ring, var(--accent));
+    stroke-width: 3px;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    opacity: 0;
+}
+
+.is_holding .textui_ring rect {
+    opacity: 1;
+    animation: textui_hold var(--hold) linear forwards;
+}
+
+@keyframes textui_hold {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes textui_in {
+    from {
+        opacity: 0;
+        transform: translateX(10px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .textui_group {
+        animation: none;
+    }
+}

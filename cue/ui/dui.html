@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css">
+    <link rel="stylesheet" href="./css/manifest.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <div id="dui"></div>
+    <script type="module">
+        import { Dui } from './js/surfaces/Dui.js';
+
+        window.addEventListener('message', ({ data }) => {
+            if (data?.func === 'show_dui') new Dui(data.payload);
+            else if (data?.func === 'hold_dui') Dui.hold(data.payload);
+            else if (data?.func === 'close_dui') Dui.close();
+        });
+
+        // browser preview
+        if (!location.hostname.startsWith('cfx-nui')) {
+            document.body.style.background = '#556';
+            new Dui({
+                header: 'Some Test Dui',
+                icon: 'fa-solid fa-star',
+                keys: [{ key: 'E', label: 'Interact' }, { key: 'F', label: 'Hold me', hold: 1500 }],
+                additional: {
+                    progressbars: [{ label: 'Strength', value: 75 }, { label: 'Agility', value: 50 }, { label: 'Health', value: 50 }],
+                    values: [{ label: 'Rank', value: 'Sergeant' }]
+                }
+            });
+
+            const hold = (e, duration) => e.key.toLowerCase() === 'f' && !e.repeat && Dui.hold({ key: 'F', duration });
+            window.addEventListener('keydown', (e) => hold(e, 1500));
+            window.addEventListener('keyup', (e) => hold(e, 0));
+        }
+    </script>
+</body>
+</html>
