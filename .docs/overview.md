@@ -11,8 +11,6 @@ It has been designed to be run either standalone through `exports` or embedded i
 <details>
 <summary>Show screenshots</summary>
 
-<!-- Add your screenshot <img> tags here -->
-
 </details>
 
 ## What's The Point?
