@@ -28,7 +28,6 @@
     fill: var(--radial-segment);
 }
 
-/* fallback to --accent here so a per-menu accent works */
 .radial_segment.is_hover {
     fill: var(--radial-segment-hover, var(--accent));
 }

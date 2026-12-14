@@ -1,5 +1,24 @@
 --- @file src/surfaces/dui.lua
 --- @description In-world DUI prompts for CUE. Uses DrawInteractiveSprite.
+--[[
+    cue.dui.add({
+        id = "repair_bench",
+        coords = vector3(100.0, 200.0, 30.0),
+        header = "Repair Bench",
+        icon = "fa-solid fa-wrench",
+        keys = {
+            { key = "e", label = "Repair", on_action = function() print("Repairing") end },
+            { key = "g", label = "Inspect", hold = 1500, on_action = function() print("Inspected") end },
+        },
+        additional = {
+            progressbars = { condition = { label = "Condition", value = 80 } },
+            values = { cost = { label = "Cost", value = "$250" } },
+        },
+    })
+
+    cue.dui.update("repair_bench", { additional = { values = { cost = { label = "Cost", value = "$200" } } } })
+    cue.dui.remove("repair_bench")
+]]
 
 cue.dui = {}
 

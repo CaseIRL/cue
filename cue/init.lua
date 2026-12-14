@@ -10,10 +10,10 @@ cue.server = IsDuplicityVersion()
 cue.client = not cue.server
 cue.game = GetGameName()
 cue.embeded = cue.resource_name ~= "cue"
-cue.ui_path = "cue/ui" -- same layout standalone and embedded
+cue.ui_path = "cue/ui"
 cue.functions = {}
 
-cue.manifest_id = "case-ui-cfx" -- fixed ID, independent of folder name
+cue.manifest_id = "cue"
 cue.manifest_url = ("https://raw.githubusercontent.com/caseirl/version-manifest-cfx/main/%s.json"):format(cue.manifest_id)
 
 --- @section Resource Metadata
@@ -54,7 +54,6 @@ if cue.server then
         return 0
     end
 
-    --- Collects every version newer than current, oldest first.
     local function collect_changelog(manifest, current)
         local newer = {}
         for version, data in pairs(manifest.versions) do
@@ -270,7 +269,6 @@ end
 
 if cue.client then
 
-    --- Messages only take NUI focus when they ask for it (`focus = true`).
     function cue.receive(message)
         if message.focus then SetNuiFocus(true, true) end
         SendNUIMessage(message)

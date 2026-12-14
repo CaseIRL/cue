@@ -4,7 +4,7 @@ rdr3_warning "I acknowledge that this is a prerelease build of RedM, and I am aw
 
 name "cue"
 description "Case's UI Elements built for CFX platforms."
-version "0.1.0"
+version "0.2.0"
 author "CaseIRL"
 
 lua54 "yes"
