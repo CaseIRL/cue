@@ -11,6 +11,13 @@ It has been designed to be run either standalone through `exports` or embedded i
 <details>
 <summary>Show screenshots</summary>
 
+<img width="1280" height="720" alt="cue_radial" src="https://github.com/user-attachments/assets/bc88a847-be06-43e0-99b0-6041b4f1b361" />
+<img width="1280" height="720" alt="cue_skillcheck" src="https://github.com/user-attachments/assets/edb7602d-1abe-4ee3-ad18-e7dceb62433c" />
+<img width="1280" height="720" alt="cue_textui" src="https://github.com/user-attachments/assets/d900618a-e02d-4443-9098-c96a5389a118" />
+<img width="1280" height="720" alt="cue_dialogue" src="https://github.com/user-attachments/assets/ea7094e3-f758-460c-b546-9c79266040e7" />
+<img width="1280" height="720" alt="cue_tracker" src="https://github.com/user-attachments/assets/b5674b5e-693a-43a4-8cb3-4bd3a0c7b89c" />
+<img width="1280" height="720" alt="cue_notify" src="https://github.com/user-attachments/assets/8c352270-ca2c-43d0-9a9f-02f5407e65ad" />
+
 </details>
 
 ## What's The Point?
